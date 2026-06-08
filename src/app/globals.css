@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --amber:      #F0B429;
+  --amber-deep: #D4960C;
+  --amber-pale: #FDE68A;
+  --amber-glow: rgba(240, 180, 41, 0.45);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@theme {
+  --color-black-DEFAULT: #000000;
+  --color-black-soft:    #0D0D0D;
+  --color-black-mid:     #1A1A1A;
+  --color-black-line:    #2A2A2A;
+  
+  --color-amber-DEFAULT: #F0B429;
+  --color-amber-deep:    #D4960C;
+  --color-amber-pale:    #FDE68A;
+
+  --font-display: var(--font-display), Georgia, serif;
+  --font-body:    var(--font-body), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: #000000;
+    color: rgba(255, 255, 255, 0.60);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+    -webkit-text-size-adjust: 100%;
+  }
+  ::selection {
+    background: rgba(240, 180, 41, 0.25);
+    color: #fff;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@utility animate-fadeUp {
+  opacity: 0;
+  animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@utility animation-delay-200 { animation-delay: 0.2s; }
+@utility animation-delay-400 { animation-delay: 0.4s; }
+@utility animation-delay-600 { animation-delay: 0.6s; }
+
+/* Hata veren @apply kurallarını v4 uyumlu saf yapılara çektik */
+@utility nav-link {
+  font-family: var(--font-body);
+  font-size: 0.875rem; /* text-sm */
+  color: rgba(255, 255, 255, 0.60);
+  position: relative;
+  padding-bottom: 0.125rem;
+  transition: color 0.3s duration-300;
+
+  &:hover {
+    color: #ffffff;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    width: 0;
+    background-color: var(--amber);
+    transition: all 0.3s;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+
+  &.active {
+    color: var(--amber);
+  }
+}
+
+@utility nav-cta {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-semibold: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--amber);
+  border: 1px solid rgba(240, 180, 41, 0.5);
+  padding: 0.625rem 1.25rem;
+  border-radius: 4px;
+  transition: all 0.3s;
+
+  &:hover {
+    background-color: var(--amber);
+    color: #000000;
+    border-color: var(--amber);
+    box-shadow: 0 0 20px var(--amber-glow);
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  &.visible { opacity: 1; transform: none; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
